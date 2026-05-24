@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم السريعة | Shiny & Glowy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --main-pink: #ff66a3;
+            --dark-pink: #d11a5b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #fff0f5;
+            color: #4a4a4a;
+            padding: 20px;
+        }
+
+        .admin-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border-bottom: 4px solid var(--main-pink);
+            box-shadow: 0 4px 15px rgba(255, 102, 163, 0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--dark-pink);
+            font-size: 1.8rem;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border: 1px solid #ffe4e1;
+        }
+
+        .admin-card h2 {
+            color: var(--dark-pink);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #ffe4e1;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ffccd5;
+            border-radius: 10px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .admin-input:focus {
+            border-color: var(--main-pink);
+        }
+
+        .btn-submit {
+            background-color: var(--main-pink);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--dark-pink);
+        }
+
+        .prod-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        .prod-table th {
+            background-color: #fff0f5;
+            color: var(--dark-pink);
+            padding: 12px;
+            border-bottom: 2px solid #ffccd5;
+        }
+
+        .prod-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ffe4e1;
+        }
+
+        .prod-thumb {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <header>
+            <h1>🛠️ لوحة تحكم سريعة لإضافة المنتجات والصور</h1>
+        </header>
+
+        <div class="grid-layout">
+            <div class="admin-card">
+                <h2><i class="fas fa-plus-circle"></i> ضيف منتج جديد بسرعة</h2>
+                <form id="quickForm" onsubmit="addProduct(event)">
+                    <div class="form-group">
+                        <label>اسم المنتج:</label>
+                        <input type="text" id="pName" class="admin-input" placeholder="مثال: Lip gloss الجديد" required>
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (بالجنيه):</label>
+                        <input type="number" id="pPrice" class="admin-input" placeholder="مثال: 120" required>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم الصورة في الفولدر بالظبط:</label>
+                        <input type="text" id="pImg" class="admin-input" placeholder="مثال: lipgloss.jpg أو yy.jpg" required>
+                    </div>
+                    <button type="submit" class="btn-submit">حفظ ونشر في المتجر تلقائياً ✨</button>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2><i class="fas fa-boxes"></i> المنتجات الحالية المعروضة</h2>
+                <table class="prod-table">
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>الاسم</th>
+                            <th>السعر</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // المنتجات الأساسية عشان لو الـ localStorage فاضي
+        const defaultItems = [
+            { id: 1, name: "Lip gloss", price: 100, img: "lip-gloss.jpg" },
+            { id: 2, name: "Creamy blisher", price: 90, img: "creamy-blisher.jpg" },
+            { id: 3, name: "Jelly tint", price: 80, img: "jelly-tint.jpg" },
+            { id: 4, name: "Lip balm", price: 65, img: "lip-balm.jpg" },
+            { id: 5, name: "Eye brow wax + brush for free", price: 125, img: "eye-brow-wax-+-brush-for-free.jpg" },
+            { id: 6, name: "Body splash 100ml", price: 120, img: "body-splash-100ml.jpg" },
+            { id: 7, name: "Hair mist 100ml", price: 110, img: "hair-mist-100ml.jpg" },
+            { id: 8, name: "Body lotion 200ml", price: 260, img: "body-lotion-200ml.jpg" },
+            { id: 9, name: "Body oil serum", price: 170, img: "body-oil-serum.jpg" },
+            { id: 10, name: "Body powder", price: 100, img: "body-powder.jpg" },
+            { id: 11, name: "Body butter", price: 200, img: "body-butter.jpg" },
+            { id: 12, name: "Foaming Body scrub", price: 150, img: "foaming-body-scrub.jpg" },
+            { id: 13, name: "Makhmarya gel", price: 150, img: "makhmarya-gel.jpg" },
+            { id: 14, name: "makhmarya fazlen", price: 80, img: "makhmarya-fazlen.jpg" },
+            { id: 15, name: "Removing makeup", price: 160, img: "removing-makeup.jpg" }
+        ];
+
+        let products = JSON.parse(localStorage.getItem('shared_shiny_data')) || defaultItems;
+
+        function renderAdminTable() {
+            const list = document.getElementById('admin-list');
+            list.innerHTML = '';
+            products.forEach(item => {
+                list.innerHTML += `
+                    <tr>
+                        <td><img src="${item.img}" class="prod-thumb" onerror="this.src='yy.jpg'"></td>
+                        <td>${item.name}</td>
+                        <td>${item.price} ج</td>
+                        <td><button class="btn-delete" onclick="removeProduct(${item.id})">حذف</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function addProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('pName').value;
+            const price = parseInt(document.getElementById('pPrice').value);
+            const img = document.getElementById('pImg').value;
+
+            const newProduct = {
+                id: Date.now(),
+                name: name,
+                price: price,
+                img: img
+            };
+
+            products.push(newProduct);
+            localStorage.setItem('shared_shiny_data', JSON.stringify(products));
+            document.getElementById('quickForm').reset();
+            renderAdminTable();
+            alert("تم التسجيل والإضافة بنجاح! 🎉 الصور هتتحدث في المتجر فوراً.");
+        }
+
+        function removeProduct(id) {
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('shared_shiny_data', JSON.stringify(products));
+            renderAdminTable();
+        }
+
+        renderAdminTable();
+    </script>
+</body>
+</html>

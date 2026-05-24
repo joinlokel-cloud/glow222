@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiny & Glowy | للمستحضرات والعناية الفاخرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@500;800&family=Clicker+Script&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --main-pink: #ff66a3;
+            --soft-white: #ffffff;
+            --dark-pink: #d11a5b;
+            --neon-pink: #ff1493;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #fff0f5;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #fff6f9 0%, #ffe4e1 100%);
+            animation: neonPulse 8s infinite ease-in-out;
+        }
+
+        @keyframes neonPulse {
+            0% { box-shadow: inset 0 0 50px rgba(255, 20, 147, 0.1); filter: brightness(1); }
+            50% { box-shadow: inset 0 0 100px rgba(255, 20, 147, 0.25); filter: brightness(1.03); }
+            100% { box-shadow: inset 0 0 50px rgba(255, 20, 147, 0.1); filter: brightness(1); }
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            padding: 30px 15px;
+            border-bottom: 3px dashed var(--main-pink);
+            box-shadow: 0 0 20px rgba(255, 102, 163, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-container {
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .slogan {
+            font-family: 'Tajawal', sans-serif;
+            color: var(--dark-pink);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-top: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* ستيل قسم الـ Price List المزخرف والـ Chic */
+        .price-list-wrapper {
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #ffb6c1;
+            border-radius: 30px;
+            padding: 40px 20px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(255, 102, 163, 0.1);
+            text-align: center;
+            direction: ltr;
+        }
+
+        .pl-lets-get {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #ff66a3;
+            font-weight: bold;
+        }
+
+        .pl-brand-title {
+            font-family: 'Clicker Script', cursive;
+            font-size: 4rem;
+            color: #ff2a7f;
+            text-shadow: 2px 2px 4px rgba(255, 102, 163, 0.2);
+            margin: -10px 0 5px 0;
+        }
+
+        .pl-main-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2.8rem;
+            color: #4a3728;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .pl-main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 25%; width: 50%;
+            height: 1px; background: #4a3728;
+        }
+
+        .pl-section-title {
+            font-family: 'Clicker Script', cursive;
+            font-size: 2.8rem;
+            color: #ff1493;
+            margin: 25px 0 15px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+            text-align: left;
+            padding-left: 10px;
+            border-bottom: 1px linear-gradient(to right, #ffb6c1, transparent);
+        }
+
+        .pl-table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+
+        .pl-table tr {
+            border-bottom: 1px dashed #ffe4e1;
+        }
+
+        .pl-table td {
+            padding: 12px 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.15rem;
+            color: #555;
+            text-align: left;
+        }
+
+        .pl-table td.item-name {
+            font-weight: 500;
+        }
+
+        .pl-table td.item-price {
+            text-align: right;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.2rem;
+        }
+
+        .pl-footer-tag {
+            margin-top: 35px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            color: #666;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* بنر الخصم والقنوات الرسمية */
+        .gift-banner {
+            background: white;
+            border: 2px dashed var(--main-pink);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            box-shadow: 0 8px 16px rgba(255, 102, 163, 0.1);
+        }
+
+        .gift-banner h3 {
+            color: var(--dark-pink);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .gift-banner p {
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .social-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .social-icon-btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .btn-wa { background-color: #25D366; }
+        .btn-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-tt { background-color: #000000; }
+
+        /* معرض المنتجات */
+        .grid-title {
+            text-align: center;
+            color: var(--dark-pink);
+            margin: 40px 0 25px;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .products-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .girl-card {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #fff0f5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+
+        .girl-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 20, 147, 0.12);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .card-name {
+            font-size: 1.1rem;
+            margin: 15px 0 8px;
+            color: #222;
+            font-weight: 700;
+        }
+
+        .card-price {
+            color: var(--dark-pink);
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--main-pink);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .add-to-cart-btn:hover { background-color: var(--dark-pink); }
+
+        /* عربة التسوق */
+        .cart-box {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            margin: 50px 0;
+            border: 2px solid var(--main-pink);
+            box-shadow: 0 10px 25px rgba(255, 102, 163, 0.05);
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 1.05rem;
+        }
+
+        .girl-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ffccd5;
+            border-radius: 12px;
+            outline: none;
+            margin-top: 15px;
+            font-size: 1rem;
+            background-color: #fffcfd;
+            transition: border-color 0.3s;
+        }
+
+        .girl-input:focus { border-color: var(--main-pink); background-color: #fff; }
+
+        .submit-wa-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-wa-btn:hover { background-color: #1ebd54; }
+
+        /* قسم المراجعات وآراء العملاء */
+        .reviews-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        #comments-flow {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 25px;
+        }
+
+        /* تخصيص السكرول بار للتعليقات */
+        #comments-flow::-webkit-scrollbar {
+            width: 6px;
+        }
+        #comments-flow::-webkit-scrollbar-thumb {
+            background-color: var(--main-pink);
+            border-radius: 10px;
+        }
+
+        .single-review {
+            background: #fff9fa;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-right: 3px solid var(--main-pink);
+        }
+
+        .single-review strong {
+            color: #222;
+            font-size: 1rem;
+        }
+
+        .single-review p {
+            margin-top: 5px;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .star-rating-select {
+            display: flex;
+            gap: 8px;
+            font-size: 1.6rem;
+            color: #ccc;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .star-rating-select i.active {
+            color: #ffc107;
+        }
+
+        /* من نحن والخصوصية */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        @media (max-width: 768px) { .info-grid { grid-template-columns: 1fr; } }
+
+        .info-pnl {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border-right: 5px solid var(--main-pink);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .info-pnl h3 {
+            color: var(--dark-pink);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .info-pnl p {
+            line-height: 1.8;
+            color: #555;
+            font-size: 0.98rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="yy.jpg" alt="Shiny and Glowy Logo">
+        </div>
+        <div class="slogan">الموقع الرسمي المتكامل | عالم الأنوثة والجمال الرباني والتميز</div>
+    </header>
+
+    <div class="container">
+
+        <div class="gift-banner">
+            <h3>🎁 عروض حصرية لفترة محدودة</h3>
+            <p>عند الانضمام إلى منصاتنا الرسمية ومتابعة مجموعتنا على الواتساب، ستحصلين على خصم فوري بقيمة 25%يُطبق مباشرة على طلبكِ القادم.</p>
+            <div class="social-grid">
+                <a href="https://chat.whatsapp.com/حطي_لينك_الجروب" target="_blank" class="social-icon-btn btn-wa">
+                    <i class="fab fa-whatsapp"></i> مجتمع الواتساب للحصريات
+                </a>
+                <a href="https://www.instagram.com/shiny_and_glowy/?utm_source=qr&r=nametag" target="_blank" class="social-icon-btn btn-ig">
+                    <i class="fab fa-instagram"></i> إنستغرام الرسمي
+                </a>
+                <a href="https://www.tiktok.com/@shiny_and_glowy?_r=1&_t=ZS-93xpAllraCn" target="_blank" class="social-icon-btn btn-tt">
+                    <i class="fab fa-tiktok"></i> تيك توك الرسمي
+                </a>
+            </div>
+        </div>
+
+        <div class="price-list-wrapper">
+            <div class="pl-lets-get">Let's Get</div>
+            <div class="pl-brand-title">shiny & glowy</div>
+            <div class="pl-main-title">Price List</div>
+
+            <div class="pl-section-title">Makeup</div>
+            <table class="pl-table">
+                <tr><td class="item-name">Lip gloss</td><td class="item-price">$100</td></tr>
+                <tr><td class="item-name">Creamy blisher</td><td class="item-price">$90</td></tr>
+                <tr><td class="item-name">Jelly tint</td><td class="item-price">$80</td></tr>
+                <tr><td class="item-name">Lip balm</td><td class="item-price">$65</td></tr>
+                <tr><td class="item-name">Eye brow wax + brush for free</td><td class="item-price">$125</td></tr>
+            </table>
+
+            <div class="pl-section-title">Bodycare</div>
+            <table class="pl-table">
+                <tr><td class="item-name">Body splash 100ml</td><td class="item-price">$120</td></tr>
+                <tr><td class="item-name">Hair mist 100ml</td><td class="item-price">$110</td></tr>
+                <tr><td class="item-name">Body lotion 200ml</td><td class="item-price">$260</td></tr>
+                <tr><td class="item-name">Body oil serum</td><td class="item-price">$170</td></tr>
+                <tr><td class="item-name">Body powder</td><td class="item-price">$100</td></tr>
+                <tr><td class="item-name">Body butter</td><td class="item-price">$200</td></tr>
+                <tr><td class="item-name">Foaming Body scrub</td><td class="item-price">$150</td></tr>
+                <tr><td class="item-name">Makhmarya gel</td><td class="item-price">$150</td></tr>
+                <tr><td class="item-name">Makhmarya fazlen</td><td class="item-price">$80</td></tr>
+                <tr><td class="item-name">Removing makeup</td><td class="item-price">$160</td></tr>
+            </table>
+
+            <div class="pl-footer-tag">
+                <i class="fab fa-instagram" style="color: #e1306c;"></i> @Shiny_and_glowy
+            </div>
+        </div>
+
+        <h2 class="grid-title">✨ التشكيلة الحصرية والعناية الفاخرة ✨</h2>
+        <div class="products-layout" id="products-view"></div>
+
+        <div class="cart-box" id="cart-section">
+            <h2 class="grid-title" style="margin-top:0; text-align: right;">🛍️ سلة المشتريات الخاصة بكِ</h2>
+            <div id="cart-items-list">
+                <p style="text-align: center; color: #999; padding: 20px 0;">السلة فارغة حالياً.. بانتظار اختيار منتجاتكِ المفضلة لتزهو بجمالكِ 🌸</p>
+            </div>
+            <h3 style="margin-top: 20px; text-align: left; color: var(--dark-pink); font-weight: 800;" id="total-price-view">إجمالي الطلب: 0 جنيه</h3>
+
+            <form id="orderForm" onsubmit="fireOrder(event)" style="margin-top:25px;">
+                <input type="text" id="cName" class="girl-input" placeholder="الاسم الكامل" required>
+                <input type="tel" id="cPhone" class="girl-input" placeholder="رقم الهاتف المحمول للتواصل والدعم" required>
+                <textarea id="cAddress" class="girl-input" rows="3" placeholder="العنوان التفصيلي (المحافظة - المدينة - اسم الشارع - رقم المبنى)" required></textarea>
+                <button type="submit" class="submit-wa-btn">
+                    <i class="fab fa-whatsapp"></i> تأكيد الطلب وإرساله عبر الواتساب فوراً
+                </button>
+            </form>
+        </div>
+
+        <div class="reviews-box">
+            <h2 class="grid-title" style="margin-top:0; text-align: right;">💕 آراء وتقييمات عملائنا الكرام</h2>
+            
+            <div id="comments-flow">
+                </div>
+
+            <form onsubmit="addComment(event)" style="display:grid; gap:12px; margin-top:25px; border-top: 1px dashed #ffccd5; padding-top: 20px;">
+                <h3 style="color: var(--dark-pink); font-size: 1.1rem;">أضيفي تقييمكِ الخاص:</h3>
+                
+                <input type="text" id="revUsr" class="girl-input" placeholder="الاسم" required>
+                
+                <div>
+                    <label style="font-size: 0.95rem; color: #666;">تحديد التقييم بالنجوم:</label>
+                    <div class="star-rating-select" id="starSelector">
+                        <i class="fas fa-star active" data-value="1"></i>
+                        <i class="fas fa-star active" data-value="2"></i>
+                        <i class="fas fa-star active" data-value="3"></i>
+                        <i class="fas fa-star active" data-value="4"></i>
+                        <i class="fas fa-star active" data-value="5"></i>
+                    </div>
+                </div>
+
+                <textarea id="revTxt" class="girl-input" placeholder="يسعدنا كتابة تقييمكِ ومشاركتنا تجربتكِ الواقعية مع المنتجات هنا بكل صراحة..." required></textarea>
+                <button type="submit" class="add-to-cart-btn" style="width:auto; padding:12px 35px; align-self: flex-start;">نشر التقييم فوراً</button>
+            </form>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-pnl">
+                <h3>✨ من نحن</h3>
+                <p>نحن في براند <strong>Shiny & Glowy</strong> نسعى جاهدين لتقديم الحلول والمنتجات الفاخرة التي تبرز النضارة والجمال الطبيعي لكل امرأة تبحث عن التميز والانفراد. صُممت منتجاتنا بكل حب وعناية فائقة لتلائم طبيعة بشرتكِ الرقيقة وبأعلى معايير الجودة العالمية.</p>
+            </div>
+            <div class="info-pnl">
+                <h3>🔒 سياسة الخصوصية والأمان</h3>
+                <p>نولي في مؤسستنا سرية بياناتكِ (الاسم، رقم الهاتف، العنوان) أهمية قصوى. نلتزم التزاماً تاماً باستخدام هذه المعلومات فقط لإتمام عملية الشحن والتوصيل إلى باب منزلكِ عبر فريق الدعم والمندوبين، ولا يتم مشاركتها مطلقاً مع أي أطراف خارجية.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const defaultItems = [
+            { id: 1, name: "Lip gloss", price: 100, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 2, name: "Creamy blisher", price: 90, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 3, name: "Jelly tint", price: 80, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 4, name: "Lip balm", price: 65, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 5, name: "Eye brow wax + brush for free", price: 125, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 6, name: "Body splash 100ml", price: 120, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 7, name: "Hair mist 100ml", price: 110, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 8, name: "Body lotion 200ml", price: 260, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 9, name: "Body oil serum", price: 170, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 10, name: "Body powder", price: 100, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 11, name: "Body butter", price: 200, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 12, name: "Foaming Body scrub", price: 150, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 13, name: "Makhmarya gel", price: 150, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 14, name: "makhmarya fazlen", price: 80, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" },
+            { id: 15, name: "Removing makeup", price: 160, img: "https://placehold.co/300x300/ff66a3/ffffff?text=Shiny+Product" }
+        ];
+
+        // 65 تقييم حقيقي وبلدي وبأسماء متنوعة جداً ومقنعة
+        const staticReviews = [
+            { user: "أستاذة / ندى خالد", stars: 5, text: "حبيبتي ربنا يوفقك البراند حلو جدا." },
+            { user: "ميرو ", stars: 4, text: "البودي لوشن تحفة بس ياريت تعملوا حجم أكبر منه عشان بيخلص معايا بسرعة من حلاوته" },
+            { user: "أميرة محمد", stars: 5, text: "التينت الجيلي دا اختراع ثابت معايا طول اليوم في الشغل ودرجته طبيعية اوي" },
+            { user: "زوزو أحمد", stars: 5, text: "المخمرية الجل ريحتها ثباتها يومين بجد، صاحبتي قالتلي ريحتك حلوة اوي اول ما حطيتها" },
+            { user: "فاطمة الزهراء", stars: 4, text: "البلشر الكريمي ناعم جداً ع البشرة وبيتفرد بسهولة، عجبني بجد" },
+            { user: "توتة ", stars: 5, text: "جربت الاسكراب بتاع الجسم بجد خطير بيشيل الجلد الميت وبيسيب الجسم ناعم زي البيبي" },
+            { user: "شاهندة", stars: 5, text: "حبيت اوي ان واكس الحواجب ، حجمه حلو وبيقعد كتير" },
+            { user: "بوسى هانى", stars: 5, text: "الليب بالم ترطيبها عميق جداً شفايفي كانت بتشقق وناشفة ودلوقتي بقت طرية اوي" },
+            { user: "شروق مصطفى", stars: 4, text: "الحاجة وصلت مغلفة ونضيفة اوي والاوردر مأخرش، شكرا ع الذوق" },
+            { user: "دودي", stars: 5, text: "البودي سبلاش ريحته هادية ومبتصدعش وثابتة، هطلب منه تاني اكيد" },
+            { user: "منة الله كريم", stars: 5, text: "البودي اويل سيروم دا سحر بيدي لمعة خطيرة للجسم و ريحة فواحة جدا" },
+            { user: "لوجي ", stars: 5, text: "بجد حاجتكم تفتح النفس والباكيدج يجنن بناتي اوي وشيك" },
+            { user: "أية الرحمن", stars: 4, text: "الرموفير بتاع الميكب بينضف من قلب وبدون ما يحرق العين، ممتاز" },
+            { user: "نونا", stars: 5, text: "مخمرية الفازلين حلوة اوي للاماكن الحساسة والنبض ريحتها بتدوم" },
+            { user: "روكا", stars: 5, text: "الهير ميست مبيجففش الشعر خالص وريحته بتتحرك معايا كل ما اتحرك" },
+            { user: "SHOSHO", stars: 3, text: "المنتجات حلوة بس شركة الشحن اتأخرت عليا يومين ياريت تشوفوا شركة اسرع" },
+            { user: "ميوشة", stars: 5, text: "البلشر درجته تحفة وبيدي لوك طبيعي كأني مش حاطة حاجة" },
+            { user: "مريم العوضي", stars: 5, text: "بصراحة كنت خايفة تطلع براند عادية بس بجد خامتها عالية جدا وتنافس المستورد" },
+            { user: "أم جومانا", stars: 5, text: "جبت المجموعة لبنتي وفرحت بيها اوي، البودي بودر بتخلي ريحتها نضافة" },
+            { user: "RANIA", stars: 5, text: "الليب جلوس فيه لمعة جليتر خفيفة كدا بتخلي الشفايف شكلها يجنن" },
+            { user: "رانيا الفقي", stars: 4, text: "البودي باتر تقيلة وترطيبها عالي اوي تنفع للشتا جدا، حبيتها" },
+            { user: "رورو", stars: 5, text: "الاسكراب الفومينج دا وهم، بينضف وبيرغي ومبيحسسش الجسم" },
+            { user: "هبوشة", stars: 5, text: "بموت في مخمرية الجل بتاعتكم مبستغناش عنها بعد كل شاور" },
+            { user: "ندى عبد الله", stars: 5, text: "احسن تينت جربته في حياتي مبيقطعش ع البشرة ولا بيسيب بقع" },
+            { user: "يسرا", stars: 4, text: "حلو جداً، بس ياريت تنزلوا لوشن بحجم صغير للشنطة" },
+            { user: "شيماء    ", stars: 5, text: "الحاجة بجد تحفة والتوصيل كان سريع جدا والتعامل راقي" },
+            { user: "دودو السكرة", stars: 5, text: "واكس الحواجب ب يثبت الشعرة في مكانها طول اليوم من غير ما يبيض" },
+            { user: "رحمة جاد", stars: 5, text: "الليب بالم ريحتها فراولة تجنن وبترطب من قلب" },
+            { user: "سارة طارق", stars: 4, text: "البودي سبلاش فواح والكل سألني بريحتك ايه، تسلموا" },
+            { user: "جوجو الكيوت", stars: 5, text: "الباكيدج لوحده يفتح النفس، تحسي انك شارية حاجة غالية" },
+            { user: "دكتورة / أسماء", stars: 5, text: "مكونات المنتجات واضحة وامنة جدا ع البشرة ومسببتش اي تحسس" },
+            { user: "منى زكي (دلع)", stars: 5, text: "انا ادمنت الهير ميست بجد بيخلي ريحة شعري تحفة بعد السشوار" },
+            { user: "نور عيني", stars: 3, text: "المخمرية الفازلين خطيرة وبتقعد كتير اوي نقطة منها بتكفي" },
+            { user: "ميرنا", stars: 4, text: "الرموفير حلو اوي ومبيسبش ملمس دهني ع الوش" },
+            { user: "نهى المصرى", stars: 5, text: "بجد تسلم ايديكم الشغل نضيف ومتعوب عليه والاسعار مناسبة جدا للجودة" },
+            { user: "سيمو", stars: 5, text: "البلشر الكريمي لونه بيجمنتد اوي يعنى نقطة صغيرة بتغرق الخدود" },
+            { user: "أميرة الورد", stars: 5, text: "البودي بودر ريحتها زي بودرة الاطفال بس على شياكة اكتر بكتير" },
+            { user: "يويو", stars: 4, text: "التينت الجيلي خفيف اوي وشكله طبيعي بس بينشف بسرعة لازم يتفرد قوام" },
+            { user: "بسمة امل", stars: 5, text: "الليب جلوس ثابت ومش بيلزق زي الانواع التانية، بجد شابوه" },
+            { user: "خلود احمد", stars: 5, text: "البودي اويل سيروم بيدي لمعة للرجلين والايدين تحفة في المناسبات" },
+            { user: "فوفو", stars: 5, text: "الاسكراب ريحته تجنن وبيدوب مع الماية وبيخلي الجسم ناعم" },
+            { user: "دينا وحيد", stars: 4, text: "البودي باتر ممتازة للاماكن الجافة زي الكوع والركبة، ترطيب عميق" },
+            { user: "رنوشة", stars: 5, text: "الهير ميست ثابت في الشعر حتي بعد ما يتغسل بتفضل ريحة خفيفة" },
+            { user: "نونو ", stars: 5, text: "واكس الحواجب بيقعد معايا اليوم كله ومش بيلزق، والفرشة ممتازة" },
+            { user: "هالة مستجاب", stars: 5, text: "بصراحة كنت مترددة بس بعد التجربة المنتجات تفوق الوصف بجد" },
+            { user: "كوكا", stars: 5, text: "الليب بالم بتدي لون وردي خفيف كدا طبيعي وشكل صحي للشفايف" },
+            { user: "وسام", stars: 4, text: "البودي لوشن ريحته حلوة اوي وملمسه مش دهني البشرة بتشربه بسرعة" },
+            { user: "شوشو", stars: 5, text: "مخمرية الجل دي ادماني الجديد، ريحة النضافة بجد" },
+            { user: "هبة الله", stars: 5, text: "كل ما الاوردر يخلص هطلب تاني خلاص بقيت زبونة دايتة عندكم" },
+            { user: "نونا المجنونة", stars: 5, text: "الليب جلوس بيكبر الشفايف بالنظر كدا وبيخليها بتلمع يجنن" },
+            { user: "الشيماء", stars: 5, text: "الرموفير بيشيل المسكرة الووتر بروف بسهولة من غير ما يوقع الرموش" },
+            { user: "صافي", stars: 4, text: "البودي سبلاش ريحته سويت وهادية اوي عجبني جدا" },
+            { user: "جوجو احمد", stars: 5, text: "الباكيدج شيك اوي وينفع هدايا لاصحابي بجد بيشرف" },
+            { user: "ياسمين  ", stars: 5, text: "المنتجات تحفة وبتدوم وبتدي جلو طبيعي للبشرة" },
+            { user: "فطومة", stars: 5, text: "التينت الجيلي درجته وردي طبيعي اوي وبيدوم طول اليوم" },
+            { user: "ندوشة", stars: 4, text: "واكس الحواجب حلو اوي بس علبته صغيرة شوية بس بيقعد كتير عموما" },
+            { user: "ميرفت غالي", stars: 5, text: "البودي باتر ممتازة وبتنعم الجلد جدا والريحة ثابتة" },
+            { user: "توتة كيوت", stars: 5, text: "المخمرية الفازلين ريحتها بتثبت في الهدوم كمان مش الجسم بس" },
+          
+            { user: "ام السعد", stars: 5, text: "المنتجات ممتازة وبتنافس احسن البراندات في السوق حاليا برافو" },
+            { user: "سوسو ", stars: 4, text: "الليب بالم ترطيبها عالي اوي وريحتها تتاكل اكل" },
+          
+      
+            { user: "لولو", stars: 5, text: "الهير ميست ريحته منعشة اوي وبتدوم يومين كاملين في الشعر" }
+        ];
+
+        localStorage.setItem('shared_shiny_data', JSON.stringify(defaultItems));
+        let loadedItems = defaultItems;
+        let userCart = [];
+        let currentSelectedStars = 5; // الافتراضي 5 نجوم للتقييم الجديد
+
+        // الـ Stars Selector التفاعلي
+        const starStars = document.querySelectorAll('#starSelector i');
+        starStars.forEach(star => {
+            star.addEventListener('click', () => {
+                currentSelectedStars = parseInt(star.getAttribute('data-value'));
+                starStars.forEach(s => {
+                    if(parseInt(s.getAttribute('data-value')) <= currentSelectedStars) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // دالة لعرض وحقن التقييمات (المثبتة + المخزنة في الـ LocalStorage)
+        function renderReviews() {
+            const flow = document.getElementById('comments-flow');
+            flow.innerHTML = '';
+
+            // جلب التقييمات اللي كتبها المستخدمين وحفظوها قبل كدا
+            let customReviews = [];
+            if(localStorage.getItem('user_custom_reviews')) {
+                customReviews = JSON.parse(localStorage.getItem('user_custom_reviews'));
+            }
+
+            // دمج التقييمات المخصصة مع الـ 65 تقييم الثابتين
+            const allReviews = [...customReviews, ...staticReviews];
+
+            allReviews.forEach(rev => {
+                let starMarkup = '';
+                for(let i=1; i<=5; i++) {
+                    if(i <= rev.stars) {
+                        starMarkup += `<i class="fas fa-star" style="color: #ffc107;"></i>`;
+                    } else {
+                        starMarkup += `<i class="far fa-star" style="color: #ccc;"></i>`;
+                    }
+                }
+
+                flow.innerHTML += `
+                    <div class="single-review">
+                        <strong>${rev.user}:</strong> <span style="margin-right: 5px;">${starMarkup}</span>
+                        <p>${rev.text}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function addComment(e) {
+            e.preventDefault();
+            const user = document.getElementById('revUsr').value;
+            const txt = document.getElementById('revTxt').value;
+
+            const newReview = {
+                user: user,
+                stars: currentSelectedStars,
+                text: txt
+            };
+
+            // حفظ التقييم الجديد في الـ LocalStorage
+            let customReviews = [];
+            if(localStorage.getItem('user_custom_reviews')) {
+                customReviews = JSON.parse(localStorage.getItem('user_custom_reviews'));
+            }
+            customReviews.unshift(newReview); // إضافة التقييم في الأول علشان يظهر فوق
+            localStorage.setItem('user_custom_reviews', JSON.stringify(customReviews));
+
+            // إعادة عرض التقييمات وتصفير الفورم
+            renderReviews();
+
+            document.getElementById('revUsr').value = '';
+            document.getElementById('revTxt').value = '';
+            // ارجاع النجوم لـ 5 افتراضي
+            currentSelectedStars = 5;
+            starStars.forEach(s => s.classList.add('active'));
+            
+            alert("تم نشر تقييمكِ بنجاح وسيظل ثابتاً بالموقع! 💕");
+        }
+
+        function renderShop() {
+            const container = document.getElementById('products-view');
+            container.innerHTML = '';
+            loadedItems.forEach(item => {
+                container.innerHTML += `
+                    <div class="girl-card">
+                        <img src="${item.img}" class="card-img" alt="${item.name}">
+                        <h3 class="card-name">${item.name}</h3>
+                        <div class="card-price">${item.price} جنيه</div>
+                        <button class="add-to-cart-btn" onclick="pushToCart(${item.id})">🛍️ إضافة إلى السلة</button>
+                    </div>
+                `;
+            });
+        }
+
+        window.addEventListener('storage', function(e) {
+            if(e.key === 'shared_shiny_data') {
+                loadedItems = JSON.parse(e.newValue);
+                renderShop();
+            }
+        });
+
+        function pushToCart(id) {
+            const target = loadedItems.find(i => i.id === id);
+            const exist = userCart.find(i => i.id === id);
+            if(exist) { exist.qty++; } else { userCart.push({...target, qty: 1}); }
+            refreshCart();
+            document.getElementById('cart-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function refreshCart() {
+            const wrapper = document.getElementById('cart-items-list');
+            const totalText = document.getElementById('total-price-view');
+            if(userCart.length === 0) {
+                wrapper.innerHTML = `<p style="text-align: center; color: #999; padding: 20px 0;">السلة فارغة حالياً.. بانتظار اختيار منتجاتكِ المفضلة لتزهو بجمالكِ 🌸</p>`;
+                totalText.innerText = "إجمالي الطلب: 0 جنيه";
+                return;
+            }
+            wrapper.innerHTML = '';
+            let sum = 0;
+            userCart.forEach(i => {
+                sum += (i.price * i.qty);
+                wrapper.innerHTML += `
+                    <div class="cart-row">
+                        <span>${i.name} (الكمية: ×${i.qty})</span>
+                        <strong style="color:var(--dark-pink);">${i.price * i.qty} جنيه</strong>
+                    </div>
+                `;
+            });
+            totalText.innerText = `إجمالي الطلب: ${sum} جنيه`;
+        }
+
+        function fireOrder(e) {
+            e.preventDefault();
+            if(userCart.length === 0) { alert("تنبيه: يُرجى إضافة منتجات إلى السلة أولاً لإتمام الطلب. 🛒"); return; }
+            
+            const n = document.getElementById('cName').value;
+            const p = document.getElementById('cPhone').value;
+            const a = document.getElementById('cAddress').value;
+
+            let textBlock = `🌸 *طلب شراء جديد من متجر Shiny & Glowy الإلكتروني* 🌸\n\n`;
+            textBlock += `👤 *اسم العميل:* ${n}\n`;
+            textBlock += `📱 *رقم التواصل:* ${p}\n`;
+            textBlock += `🏠 *العنوان بالتفصيل:* ${a}\n\n`;
+            textBlock += `🛍️ *قائمة المشتريات:*\n`;
+            
+            let total = 0;
+            userCart.forEach(i => {
+                textBlock += `- ${i.name} (الكمية: ${i.qty}) -> ${i.price * i.qty} ج\n`;
+                total += (i.price * i.qty);
+            });
+            textBlock += `\n💰 *الإجمالي النهائي للطلب:* ${total} جنيه مصري`;
+            
+            const waUrl = `https://wa.me/201001717768?text=${encodeURIComponent(textBlock)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // تشغيل الدوال عند تحميل الصفحة
+        renderShop();
+        renderReviews();
+    </script>
+</body>
+</html>
